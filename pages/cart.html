@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shopping Bag</title>
+<link rel="stylesheet" href="/assets/css/navabr.css">
+<script src="https://kit.fontawesome.com/2527f329d0.js" crossorigin="anonymous"></script>
+<style>
+   
+    body {
+        margin: 0;
+        padding: 0;
+        background: #f7f7f7;
+        font-family: "Inter", Arial, sans-serif;
+    }
+.cartimg{
+    height: 300px;
+}
+    .page {
+        display: flex;
+        gap: 50px;
+        padding: 30px 50px;
+        flex-wrap: wrap;
+    }
+
+    /* HEADER */
+    .left-section {
+        flex: 1;
+    }
+
+    .header {
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .header-item {
+        margin-right: 20px;
+        cursor: pointer;
+        font-weight: 600;
+    }
+
+    .inactive {
+        color: #888;
+        font-weight: 400;
+    }
+
+   
+
+    /* PRODUCT GRID */
+    .products {
+        padding-top: 50px;
+        display: flex;
+        gap: 100px;
+        flex-wrap: wrap;
+    }
+
+    .card_x {
+        width: 300px;
+        background: #fff;
+        border-radius: 6px;
+        border: 1px solid #e2e2e2;
+        position: relative;
+        padding-bottom: 15px;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+
+    .card_x img {
+        width: 100%;
+        border-radius: 6px 6px 0 0;
+    }
+
+    .close-btn {
+        position: absolute;
+        top: 12px;
+        right: 15px;
+        font-size: 22px;
+        cursor: pointer;
+        color: #444;
+    }
+
+    /* SIDE PANEL */
+    .side-panel {
+        position: absolute;
+        top: 80px;
+        right: -60px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        align-items: center;
+    }
+
+    .size-box {
+        width: 40px;
+        padding: 6px 0;
+        background: #fff;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        text-align: center;
+        font-weight: 600;
+    }
+
+    .color-box {
+        width: 28px;
+        height: 28px;
+        background: #000;
+        border-radius: 4px;
+        border: 1px solid #ccc;
+    }
+
+    /* QTY BOX */
+    .qty {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .qty button {
+        width: 30px;
+        height: 30px;
+        background: #fff;
+        border: 1px solid #ccc;
+        cursor: pointer;
+    }
+
+    .qty input {
+        width: 30px;
+        height: 30px;
+        text-align: center;
+        border-left: 1px solid #ccc;
+        border-right: 1px solid #ccc;
+        border-top: none;
+        border-bottom: none;
+        font-size: 14px;
+    }
+
+    /* PRODUCT TEXT */
+    .text-area {
+        padding: 15px;
+    }
+
+    .category {
+        color: #666;
+        font-size: 13px;
+    }
+
+    .product-name {
+        font-size: 15px;
+        margin-top: 4px;
+    }
+
+    .price {
+        font-size: 16px;
+        font-weight: 600;
+        margin-top: 6px;
+    }
+
+    .divider {
+        width: 100%;
+        height: 1px;
+        background: #ddd;
+        margin-top: 10px;
+    }
+
+    /* SUMMARY BOX */
+    .summary {
+        width: 320px;
+        padding: 25px;
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+        height: fit-content;
+    }
+
+    .summary-title {
+        font-size: 14px;
+        font-weight: 700;
+        margin-bottom: 25px;
+    }
+
+    .sum-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 12px;
+        font-size: 14px;
+    }
+
+    .sum-total {
+        display: flex;
+        justify-content: space-between;
+        font-size: 18px;
+        font-weight: 700;
+        margin: 20px 0;
+    }
+
+    .terms {
+        display: flex;
+        align-items: center;
+        font-size: 12px;
+        margin-bottom: 20px;
+        color: #555;
+        gap: 6px;
+    }
+
+    .continue-btn {
+        width: 100%;
+        background: #000;
+        color: #fff;
+        padding: 12px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+
+    /* ---------------- RESPONSIVE ---------------- */
+
+    /* TABLET */
+    @media (max-width: 1024px) {
+        .page {
+            padding: 30px;
+        }
+        .side-panel {
+            right: -50px;
+        }
+        .summary {
+            width: 100%;
+            max-width: 420px;
+        }
+    }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+        .page {
+            flex-direction: column;
+            gap: 30px;
+            padding: 20px;
+        }
+
+        .products {
+            justify-content: center;
+        }
+
+        /* SIDE PANEL BECOMES HORIZONTAL BELOW IMAGE */
+        .side-panel {
+            position: static;
+            flex-direction: row;
+            justify-content: center;
+            margin-top: 10px;
+            gap: 20px;
+        }
+
+        .qty {
+            flex-direction: row;
+            gap: 10px;
+        }
+
+        .qty button, .qty input {
+            width: 35px;
+            height: 35px;
+        }
+
+        .summary {
+            width: 100%;
+        }
+    }
+
+    .summary_main{
+        height: 550px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        
+
+    }
+
+</style>
+</head>
+<body>
+
+    <!-- loader  -->
+      <!-- loader  -->
+    <div class="overlay-loder" id="overlay-loder">
+
+        <div class="loader"></div>
+          
+    </div>
+    <!-- search input  -->
+    <div id="searchinput" class="searchinputt" style="display: none;"><input class="search_input" type="search"></div>
+
+    <!-- toast -->
+
+
+    <div class="success" id="succes">
+        <div class="container_main " id="containermain">
+            <div class="container">
+                <div class="cont1">
+                    <p><i class="fa-solid fa-circle-check fa-2xl" style="color:var(--bg-green-theme-color)"></i></p>
+                </div>
+                <div class="cont1">
+                    <p class=" para1" id="status">Success</p>
+                    <p class="para para1" id="messag">Your Changes has been saved</p>
+                </div>
+                <div class="cross">
+                    <p><i id="cross" class="fa-solid fa-xmark" style="color: #000000;"></i></p>
+                </div>
+
+
+            </div>
+            <div class="blueline"></div>
+        </div>
+
+
+
+    </div>
+
+    <!-- meesho  -->
+    <div class="meesho_main" id="overlay-profile" style="display: none;">
+        <div class="card">
+            <h2 id="userName">Hello User</h2>
+            <p>To access your Meesho account</p>
+            <button class="button_meesho" id="signup">Sign Up</button>
+            <button class="button_meesho" style="display: none;" id="logout">Logout</button>
+        </div>
+    </div>
+
+    <!-- login  -->
+    <div class="main_form" id="overlay-login" style="display: none;">
+        <div class="fom">
+            <div class="form_heading">
+                <h1>SIGN IN</h1>
+            </div>
+            <div class="form_second">
+                <input type="text" id="enterUsername" placeholder="Enter Username" class="form_input2">
+            </div>
+            <div class="form_second">
+                <input type="text" id="enterPassword" placeholder="Enter Password" class="form_input2">
+            </div>
+            <div class="form_second">
+                <button class="form_btn" id="login-action">Login</button>
+            </div>
+
+            <div class="sine">Don't have an account <span id="registration" class="underline">sign up </span> here
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Registration  -->
+    <div class="main_formr" id="overlay-regi" style="display: none;">
+        <div class="fomr">
+            <div class="form_headingr">
+                <h1>Registration Form</h1>
+            </div>
+
+            <div class="form_firstr">
+                <input type="text" placeholder="Name" id="username" class="form_input1r">
+                <input type="text" placeholder="Email" id="useremail" class="form_inputr">
+            </div>
+            <div class="form_secondr">
+                <input type="text" placeholder="Enter your contact number" id="usernumber" class="form_input2r">
+
+            </div>
+
+            <div class="form_firstr">
+                <input type="text" placeholder="Enter password" id="userpassword" class="form_inputr">
+                <input type="text" placeholder="Re-Enter password" id="userrepassword" class="form_inputr">
+            </div>
+            <div class="form_secondr">
+                <button class="form_btnr" id="actionbtn">Create</button>
+            </div>
+            <div class="form_parar">
+                <p>Already have an account <span id="loginn" class="form_colorr">Login here</span></p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- navbar -->
+       <div class="nav_main">
+        <nav class="nav">
+            <div class="logo">
+                <h2 id="bandage">Bandage</h2>
+            </div>
+            <div class="list">
+              <!-- <a class="list_a" href="/index.html">Home</a>
+                <a class="list_a" href="/pages/shop.html">Shop</a>
+                <a class="list_a" href="/pages/contact.html">Contact</a>
+                <a class="list_a" href="/pages/product.html">Product</a>
+                <a class="list_a" href="/pages/cart.html">Cart</a> -->
+            </div>
+            <div class="icon">
+                <p><a class="icon_a" ><i id="searchbtn" class="fa-solid fa-magnifying-glass fa-lg"></i></a></p>
+                
+                <p><a class="icon_a" id="cartnav"  ><i class="fa-solid fa-cart-shopping fa-lg"></i></a></p>
+                <p><a class="icon_a" ><i class="fa-solid fa-user fa-lg" id="login"></i></a></p>
+            </div>
+        </nav>
+    </div>
+     
+<!-- page  -->
+<div class="page">
+
+    <!-- LEFT SECTION -->
+    <div class="left-section">
+        <div class="header">
+            <span class="header-item">SHOPPING BAG</span>
+            <!-- <span class="header-item inactive">FAVOURITES</span> -->
+        </div>
+
+     
+
+        <div class="products" id="cart_item">
+
+           
+
+        </div>
+
+       
+    </div>
+
+    <!-- SUMMARY BOX -->
+
+    <div class="summary_main">
+         <div class="summary">
+        <div class="summary-title">ORDER SUMMARY</div>
+
+        <div class="sum-row"><span>Subtotal</span><span id="Subtotal">$180</span></div>
+        <div class="sum-row"><span>Discount</span><span id="discount">$10</span></div>
+
+        <div class="sum-total">
+            <span>TOTAL (TAX INCL.)</span>
+            <span id="total">$190</span>
+        </div>
+
+        <label class="terms">
+            <input type="checkbox"> I agree to the Terms and Conditions
+        </label>
+
+        <button class="continue-btn">CONTINUE</button>
+    </div>
+
+    </div>
+   
+</div>
+
+<script src="/assets/js/product.js"></script>
+<script src="/assets/js/navbar.js"></script>
+<script src="/assets/js/cart.js"></script>
+
+
+</body>
+</html>

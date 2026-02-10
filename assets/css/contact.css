@@ -1,0 +1,313 @@
+*{
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif ;
+}
+
+/* =======================
+   GLOBAL
+======================= */
+body{
+     background-color: rgb(243, 243, 243);
+}
+
+
+/* =======================
+   NAVBAR
+======================= */
+.nav_main{
+    z-index: 100;
+    position: sticky;
+    top: 0;
+    width: 100%;
+    border-top:1px solid rgb(211, 211, 211); 
+    border-bottom:1px solid rgb(211, 211, 211);
+    display: flex;
+    justify-content: center;
+    background: white;
+}
+.nav{
+    width: 90%;
+    height: 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.list{
+    display: flex;
+    gap: 20px;
+}
+.list_a{
+    text-decoration: none;
+    padding: 5px;
+    font-size: large;
+    color: black;
+}
+.icon{
+    display: flex;
+    gap: 10px;
+}
+.icon_a{
+    color: black;
+}
+
+/* HIDE MENU ON MOBILE */
+@media screen and (max-width:700px){
+    .list_a{
+        display: none;
+    }
+}
+
+
+/* =======================
+   CHECKOUT + CONTACT
+======================= */
+.gapp {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.checkout{
+    padding-top: 20px;
+    width: 93%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.checkout h1{
+    padding-top: 40px;
+}
+
+.para_contact{
+    padding-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    font-size: 18px;
+}
+
+.para1_contact{
+    font-weight: bold;
+}
+
+.para2{
+    color: gray;
+}
+
+
+/* =======================
+   CONTACT INFO SECTION
+======================= */
+.contactinfo{
+    padding-top: 50px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    width: 1180px;
+    max-width: 100%;
+}
+
+/* LEFT */
+.contact_left{
+    width: 500px;
+    max-width: 100%;
+}
+
+.cntct1, .cntct2{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.cntct2{
+    padding-top: 40px;
+}
+
+.cntct21{
+    display: flex;
+    gap: 10px;
+}
+
+.inpt1, .inpt2{
+    border: 1.5px solid gray;
+    padding-left: 10px;
+    height: 40px;
+}
+
+.inpt1{
+    width: 97.5%;
+}
+
+.inpt2{
+    width: 48%;
+}
+
+.ship{
+    display: flex;
+    justify-content: flex-end;
+}
+
+.ship1{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0px 10px;
+    height: 40px;
+    width: 44%;
+    background-color: rgb(217, 217, 217);
+}
+
+/* =======================
+   RIGHT BOX
+======================= */
+.contact_right{
+    width: 450px;
+    max-width: 100%;
+    margin-top: 10px;
+    border: 1.5px solid gray;
+}
+
+.contactinner{
+    padding-top: 35px;
+    display: flex;
+    justify-content: center;    
+}
+
+.contact_cntnt{
+    width: 90%;
+}
+
+/* =======================
+   PRODUCT BOX
+======================= */
+.basic{
+    padding-top: 30px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.basic_x{
+    padding: 25px 0px 20px 0;
+    border-bottom: 1px solid;
+    display: flex;
+    justify-content: space-between;
+}
+
+.basic_inner1{
+    width: 30%;
+    border: 1px solid black;
+}
+
+.imageinner{
+    height: 120px;
+    width: 100%;
+}
+
+.basic_inner2{
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    width: 62%;
+}
+
+.basic_basic{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.basic_1, .basic_2{
+    display: flex;
+    justify-content: space-between;
+}
+
+.para_basic{
+    line-height: 25px;
+}
+
+/* PRICE SECTION */
+.subtotal_main{
+    padding-top: 20px;
+    line-height: 10px;
+}
+
+.subtotal, .shipping, .total{
+    display: flex;
+    justify-content: space-between;
+}
+
+.shipping{
+    padding: 20px 0px;
+    border-bottom: 1px solid;
+}
+
+.total{
+    padding-bottom: 30px;
+}
+
+.paragraph{
+    font-size: 14px;
+}
+
+.paragraph_calculated{
+    color: gray;
+    font-size: 12px;
+}
+
+.paragraph_black{
+    color: gray;
+    font-size: 13px;
+}
+
+.paragraph_1{
+    color: blue;
+}
+
+/* =======================
+   MOBILE RESPONSIVE FIX
+======================= */
+@media screen and (max-width:700px){
+
+    .contactinfo{
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .contact_left{
+        width: 100%;
+    }
+
+    .contact_right{
+        width: 100%;
+        margin-top: 20px;
+    }
+
+    .cntct21{
+        flex-direction: column;
+    }
+
+    .inpt2{
+        width: 100%;
+    }
+
+    .ship1{
+        width: 100%;
+    }
+
+    .basic_x{
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .basic_inner1{
+        width: 100%;
+        height: 140px;
+    }
+
+    .basic_inner2{
+        width: 100%;
+    }
+}

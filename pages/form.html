@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Product</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .form-container {
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 600px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .form-container h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            font-size: 14px;
+            margin-bottom: 6px;
+            color: #555;
+        }
+
+        .form-group input {
+            padding: 10px 12px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+            outline: none;
+            transition: border 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: #667eea;
+        }
+
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-group input[type="file"] {
+            padding: 6px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            background: #667eea;
+            border: none;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #5a67d8;
+        }
+
+        @media (max-width: 600px) {
+            .two-columns {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<bo
+    <div class="form-container">
+        <h2>Add Product</h2>
+
+        <form>
+            <div class="form-group">
+                <label>Product Name</label>
+                <input type="text" placeholder="Enter product name">
+            </div>
+
+            <div class="two-columns">
+                <div class="form-group">
+                    <label>Price With Discount</label>
+                    <input type="number" placeholder="0.00">
+                </div>
+
+                <div class="form-group">
+                    <label>Price Without Discount</label>
+                    <input type="number" placeholder="0.00">
+                </div>
+            </div>
+
+            <div class="two-columns">
+                <div class="form-group">
+                    <label>Discount Percent</label>
+                    <input type="number" placeholder="%">
+                </div>
+
+                <div class="form-group">
+                    <label>Size</label>
+                    <input type="number" placeholder="Size">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Description</label>
+                <input type="text" placeholder="Product description">
+            </div>
+
+            <div class="two-columns">
+                <div class="form-group">
+                    <label>Category</label>
+                    <input type="text">
+                </div>
+
+                <div class="form-group">
+                    <label>Sub Category</label>
+                    <input type="text">
+                </div>
+            </div>
+
+            <div class="two-columns">
+                <div class="form-group">
+                    <label>Fabric</label>
+                    <input type="text">
+                </div>
+
+                <div class="form-group">
+                    <label>Color</label>
+                    <input type="text">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Slug</label>
+                <input type="text">
+            </div>
+
+            <div class="form-group">
+                <label>Product Image</label>
+                <input type="file">
+            </div>
+
+            <button type="submit" class="submit-btn">Save Product</button>
+        </form>
+    </div>
+<script src="../assets/js/script.js"></script>
+<script src="../controller/auth.controller.js"></script>
+<script src="../assets/js/schema.js"></script>
+</body>
+</html>

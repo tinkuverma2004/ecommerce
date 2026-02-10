@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/assets/css/navabr.css">
+    <link rel="stylesheet" href="/assets/css/product.css">
+    <script src="https://kit.fontawesome.com/2527f329d0.js" crossorigin="anonymous"></script>
+    
+</head>
+
+<body>
+     <!-- loader  -->
+       <div class="overlay-loder" id="overlay-loder">
+
+    <div class="loader"></div>
+  </div>
+     <!-- search input  -->
+  <div id="searchinput" class="searchinputt" style="display: none;"><input class="search_input" type="search"></div>
+
+    <!-- toast -->
+
+
+    <div class="success" id="succes">
+        <div class="container_main " id="containermain">
+            <div class="container">
+                <div class="cont1">
+                    <p><i class="fa-solid fa-circle-check fa-2xl" style="color:var(--bg-green-theme-color)"></i></p>
+                </div>
+                <div class="cont1">
+                    <p class=" para1" id="status">Success</p>
+                    <p class="para para1" id="messag">Your Changes has been saved</p>
+                </div>
+                <div class="cross">
+                    <p><i id="cross" class="fa-solid fa-xmark" style="color: #000000;"></i></p>
+                </div>
+
+
+            </div>
+            <div class="blueline"></div>
+        </div>
+
+
+
+    </div>
+
+    <!-- meesho  -->
+    <div class="meesho_main" id="overlay-profile" style="display: none;">
+        <div class="card">
+            <h2 id="userName">Hello User</h2>
+            <p>To access your Meesho account</p>
+            <button class="button_meesho" id="signup">Sign Up</button>
+            <button class="button_meesho" style="display: none;" id="logout">Logout</button>
+        </div>
+    </div>
+
+    <!-- login  -->
+    <div class="main_form" id="overlay-login" style="display: none;">
+        <div class="fom">
+            <div class="form_heading">
+                <h1>SIGN IN</h1>
+            </div>
+            <div class="form_second">
+                <input type="text" id="enterUsername" placeholder="Enter Username" class="form_input2">
+            </div>
+            <div class="form_second">
+                <input type="text" id="enterPassword" placeholder="Enter Password" class="form_input2">
+            </div>
+            <div class="form_second">
+                <button class="form_btn" id="login-action">Login</button>
+            </div>
+
+            <div class="sine">Don't have an account <span id="registration" class="underline">sign up </span> here
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Registration  -->
+    <div class="main_formr" id="overlay-regi" style="display: none;">
+        <div class="fomr">
+            <div class="form_headingr">
+                <h1>Registration Form</h1>
+            </div>
+
+            <div class="form_firstr">
+                <input type="text" placeholder="Name" id="username" class="form_input1r">
+                <input type="text" placeholder="Email" id="useremail" class="form_inputr">
+            </div>
+            <div class="form_secondr">
+                <input type="text" placeholder="Enter your contact number" id="usernumber" class="form_input2r">
+
+            </div>
+
+            <div class="form_firstr">
+                <input type="text" placeholder="Enter password" id="userpassword" class="form_inputr">
+                <input type="text" placeholder="Re-Enter password" id="userrepassword" class="form_inputr">
+            </div>
+            <div class="form_secondr">
+                <button class="form_btnr" id="actionbtn">Create</button>
+            </div>
+            <div class="form_parar">
+                <p>Already have an account <span id="loginn" class="form_colorr">Login here</span></p>
+            </div>
+        </div>
+
+    </div>
+
+   
+    <!-- navbaar -->
+    <div class="nav_main">
+        <nav class="nav">
+            <div class="logo">
+                <h2 id="bandage">Bandage</h2>
+            </div>
+            <div class="list">
+              <!-- <a class="list_a" href="/index.html">Home</a>
+                <a class="list_a" href="/pages/shop.html">Shop</a>
+                <a class="list_a" href="/pages/contact.html">Contact</a>
+                <a class="list_a" href="/pages/product.html">Product</a>
+                <a class="list_a" href="/pages/cart.html">Cart</a> -->
+            </div>
+            <div class="icon">
+               <p><a class="icon_a" ><i id="searchbtn" class="fa-solid fa-magnifying-glass fa-lg"></i></a></p>
+                <p><a class="icon_a" id="cartnav"><i class="fa-solid fa-cart-shopping fa-lg"></i></a></p>
+                  <p><a class="icon_a" ><i class="fa-solid fa-user fa-lg" id="login"></i></a></p>
+            </div>
+        </nav>
+    </div>
+
+
+    <!-- main  -->
+    <div class="forgap" id="product_container">
+        
+    </div>
+
+
+ 
+ 
+
+
+
+    
+    
+    <!-- <script src="/assets/js/script.js"></script> -->
+     <script src="/assets/js/product.js"></script>
+      <script src="/assets/js/navbar.js"></script>
+      
+     <script src="/assets/js/detail.js"></script>
+   
+</body>
+
+</html>
